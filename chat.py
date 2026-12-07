@@ -41,5 +41,4 @@ def chat_with_gpt():
             print(f"Error: {e} ")
 
 
-
 chat_with_gpt()
