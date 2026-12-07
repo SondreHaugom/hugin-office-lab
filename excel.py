@@ -33,13 +33,11 @@ def Formualae():
     ws["A3"] = 10
     ws["A4"] = 20
 
-    ws["A5"] = "=A3+A4"
+    ws["A5"] = "=SUM(A3:A4)"
     ws["A7"] = "=A3-A4"
     ws["A9"] = "=(A3*A4)"
     ws["A11"] = "=A3/A4"
     wb.save("formula.xlsx")
-
-
 
 Formualae()
 
