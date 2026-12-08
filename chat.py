@@ -1,5 +1,6 @@
 from openai import OpenAI
 from dotenv import load_dotenv
+import requests
 import os
 
 load_dotenv()
@@ -10,6 +11,31 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 client = OpenAI(api_key=OPENAI_API_KEY)
 
 response_id = None
+
+
+
+tools = [
+    {
+        "type": "function",
+        "name": "get_joke_from_api",
+        "description": "henter vister ifra chucknorris",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "category": {
+                    "type": "string",
+                    "description": "Kategori av vitsen, for eksempel 'animal', 'career', 'celebrity', 'dev', 'explicit', 'fashion', 'food', 'history', 'money', 'movie', 'music', 'political', 'religion', 'science', 'sport', 'travel'."
+                }
+            },
+        },
+    },
+]
+
+
+def get_joke_from_api():
+
+
+
 
 def chat_with_gpt():
     while True:
