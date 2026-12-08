@@ -23,18 +23,22 @@ tools = [
             "type": "object",
             "properties": {
                 "category": {
-                    "type": "string",
-                    "description": "Kategori av vitsen, for eksempel 'animal', 'career', 'celebrity', 'dev', 'explicit', 'fashion', 'food', 'history', 'money', 'movie', 'music', 'political', 'religion', 'science', 'sport', 'travel'."
+                    "type": ["string", "null"],
+                    "description": "Kategori for vitsen (f.eks. 'dev', 'sport', 'movie'). Bruk null for tilfeldig vits."
                 }
             },
+            "required": ["category"],
+            "additionalProperties": False,
         },
+        "strict": True,
     },
 ]
 
 
-def get_joke_from_api():
+def get_joke_from_api(category=None):
     url = "https://api.chucknorris.io/jokes/random"
-    response = requests.get(url)
+    params = {"category": category} if category else {}
+    response = requests.get(url, params=params)
     if response.status_code == 200:
         joke_data = response.json()
         print(joke_data["value"])
@@ -42,9 +46,7 @@ def get_joke_from_api():
     else:
         return "Kunne ikke hente data ifra api-et."
 
-
-get_joke_from_api()
-
+#get_joke_from_api()
 
 
 def chat_with_gpt():
@@ -59,9 +61,13 @@ def chat_with_gpt():
             response = client.responses.create(
                 model= "gpt-6-luna",
                 input= user_input,
-                stream= True,
+                tools= tools,
+                #stream= True,
                 previous_response_id= response_id,
             )
+
+            print(response.output[0].value)
+            """
             for event in response:
                 if event.type == "response.output_text.delta":
                     print(event.delta, end="", flush=True)
@@ -72,9 +78,10 @@ def chat_with_gpt():
                 elif event.type == "error":
                     print(f"Error: {event.error.message}")
             print("\n")
+            """
 
         except Exception as e:
             print(f"Error: {e} ")
 
 
-#chat_with_gpt()
+chat_with_gpt()
