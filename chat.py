@@ -33,7 +33,17 @@ tools = [
 
 
 def get_joke_from_api():
+    url = "https://api.chucknorris.io/jokes/random"
+    response = requests.get(url)
+    if response.status_code == 200:
+        joke_data = response.json()
+        print(joke_data["value"])
+        return joke_data["value"]
+    else:
+        return "Kunne ikke hente data ifra api-et."
 
+
+get_joke_from_api()
 
 
 
@@ -67,4 +77,4 @@ def chat_with_gpt():
             print(f"Error: {e} ")
 
 
-chat_with_gpt()
+#chat_with_gpt()
