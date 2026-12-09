@@ -42,11 +42,20 @@ def get_joke_from_api():
         print(f"Her er vitsen: {joke_data["value"]}")
     else:
         return "Kunne ikke hente data ifra API!"
-get_joke_from_api()
+#get_joke_from_api()
 
 
 
 
 
 def function_calling():
-    
+    response = client.responses.create(
+        model="gpt-6-luna",
+        input=[
+            {
+                "role": "user", "content": "Kan du fortelle meg en vitts?"
+            },
+        ],
+        tools=tools,
+    )
+    print(response.output[0].to_json())
