@@ -43,3 +43,10 @@ def get_joke_from_api():
     else:
         return "Kunne ikke hente data ifra API!"
 get_joke_from_api()
+
+
+
+
+
+def function_calling():
+    
