@@ -34,6 +34,12 @@ tools = [
 ]
 
 
-def get_joke_from_api(category=None):
+def get_joke_from_api():
     url = "https://api.chucknorris.io/jokes/random"
+    response = requests.get(url)
+    if response.status_code == 200:
+        joke_data = response.json()
+        print(f"Her er vitsen: {joke_data["value"]}")
+    else:
+        return "Kunne ikke hente data ifra API!"
 get_joke_from_api()
