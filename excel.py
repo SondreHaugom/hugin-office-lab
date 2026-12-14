@@ -23,7 +23,7 @@ def openpyxl_example():
 
 
 
-def Formualae():
+def formualae():
 
     wb = Workbook()
     ws = wb.active
@@ -39,6 +39,23 @@ def Formualae():
     ws["A16"] = "=MAX(A3:A4)"
     wb.save("formula.xlsx")
 
-Formualae()
+#formualae()
 
+
+
+def fib():
+    wb = Workbook()
+    ws = wb.active
+
+    n = 8
+    a, b = 0 , 1
+
+    for _ in range(n):
+        print(a)
+        ws["A1"] = a
+        a, b = b, a + b
+
+        wb.save("Fibonacci.xlsx")
+
+fib()
 
