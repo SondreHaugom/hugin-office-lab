@@ -1,6 +1,6 @@
 from openpyxl import Workbook
 from LLM_workspace import llm_workspase
-import datetime
+
 
 
 def test_excel():
@@ -9,12 +9,8 @@ def test_excel():
     wb = Workbook()
     ws = wb.active
 
-    ws['A1'] = number_list[0]
-    ws['A2'] = number_list[1]
-    ws['A3'] = number_list[2]
-    ws['A4'] = number_list[3]
-    ws['A5'] = number_list[4]
-    ws['A6'] = number_list[5]
+    for rad, tall in enumerate(number_list, start=1):
+        ws[f'A{rad}'] = tall
 
 
     # Save the file
