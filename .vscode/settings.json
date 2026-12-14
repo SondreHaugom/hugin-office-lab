@@ -1,5 +1,8 @@
 {
     "python.defaultInterpreterPath": "${workspaceFolder}\\office_lab\\Scripts\\python.exe",
     "python.terminal.activateEnvironment": true,
-    "python.analysis.extraPaths": ["${workspaceFolder}\\office_lab\\Lib\\site-packages"]
+    "python.analysis.extraPaths": ["${workspaceFolder}\\office_lab\\Lib\\site-packages"],
+    "terminal.integrated.env.windows": {
+        "PYTHONPATH": "${workspaceFolder}"
+    }
 }
