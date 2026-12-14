@@ -1,5 +1,6 @@
 from openai import OpenAI
 from dotenv import load_dotenv
+import json
 import requests
 import os
 
@@ -34,16 +35,16 @@ tools = [
 ]
 
 
-def get_joke_from_api():
+def get_joke_from_api(category=None):
     url = "https://api.chucknorris.io/jokes/random"
-    response = requests.get(url)
+    params = {"category": category} if category else None
+    response = requests.get(url, params=params)
     if response.status_code == 200:
-        joke_data = response.json()
-        print(f"Her er vitsen: {joke_data["value"]}")
-    else:
-        return "Kunne ikke hente data ifra API!"
-#get_joke_from_api()
+        return response.json()["value"]
+    return "Kunne ikke hente data ifra API!"
+    
 
+#get_joke_from_api()
 
 
 
@@ -58,4 +59,12 @@ def function_calling():
         ],
         tools=tools,
     )
-    print(response.output[0].to_json())
+
+    for item in response.output:
+        if item.type == "function_call" and item.name == "get_joke_from_api":
+            args = json.loads(item.arguments)
+            joke = get_joke_from_api(**args)
+            print(joke)
+        
+
+function_calling()
