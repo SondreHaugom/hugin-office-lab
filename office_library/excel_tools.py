@@ -1,19 +1,32 @@
 from openpyxl import Workbook
-from LLM_workspace import llm_workspase
+from pathlib import Path
+import re
 
 
 
-def test_excel():
-    number_list = [int(linje.strip()) for linje in llm_workspase().splitlines() if linje.strip().isdigit()]
+def excel_generation():
+    llm_workspace = (Path(__file__).resolve().parent.parent / "LLM_workspace.md").read_text(encoding="utf-8")
 
+    try:
+        number_list = [int(n) for n in re.findall(r"\d+", llm_workspace)]
+    except Exception as e:
+        print(e)
+
+    
     wb = Workbook()
     ws = wb.active
 
-    for rad, tall in enumerate(number_list, start=1):
-        ws[f'A{rad}'] = tall
+    for table_row in llm_workspace.strip().splitlines()[:1]:
+        collumn_headers = table_row.strip('|').split('|')
+        ws.append(collumn_headers)
+    
+    for table_row in llm_workspace.strip().splitlines()[2:]:
+        cells = [cell.strip() for cell in table_row.strip('|').split('|')]
+        ws.append((cells))
 
+    
+    for row, number in enumerate(number_list, start=1):
+        ws[f'A{row}'] = number
 
-    # Save the file
     wb.save("sample.xlsx")
-
-test_excel()
+excel_generation()
