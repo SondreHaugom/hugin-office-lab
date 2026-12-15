@@ -1,6 +1,8 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 from pathlib import Path
+from tqdm import trange
+import time
 import json
 import os
 
@@ -16,12 +18,11 @@ response_id = None
 
 
 def function_calling():
-    response = client.responses.create(
-        model="gpt-6-luna",
-        input=[{"role": "user", "content": "Skiv tallene 1 til 100"}],
-    )
+        response = client.responses.create(
+            model="gpt-6-luna",
+            input=[{"role": "user", "content": "gi meg tallene 1 til 100"}],
+        )
 
-    markdown.write_text(response.output_text, encoding="utf-8")
-    print(markdown.read_text(encoding="utf-8"))
-    
+        markdown.write_text(response.output_text, encoding="utf-8")
+
 function_calling()
