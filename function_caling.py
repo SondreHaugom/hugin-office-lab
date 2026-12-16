@@ -20,7 +20,7 @@ response_id = None
 def function_calling():
         response = client.responses.create(
             model="gpt-6-luna",
-            input=[{"role": "user", "content": "gi meg tallene 1 til 100"}],
+            input=[{"role": "user", "content": "gi meg tallene 1 til 100 og en tabell med 10 kolonner og 10 rader med tilfeldige tall mellom 1 og 100"}],
         )
 
         markdown.write_text(response.output_text, encoding="utf-8")
