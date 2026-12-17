@@ -1,5 +1,6 @@
 from openai import OpenAI
 from dotenv import load_dotenv
+from .instruction import excel_instruction
 from pathlib import Path
 import os
 
@@ -17,6 +18,7 @@ response_id = None
 def function_calling():
         response = client.responses.create(
             model="gpt-6-luna",
+            instructions= excel_instruction(),
             input=[{"role": "user", "content": "gi meg tallene 1 til 100 og en tabell med 10 kolonner og 10 rader med tilfeldige tall mellom 1 og 100"}],
         )
 
