@@ -16,17 +16,20 @@ def excel_generation():
     wb = Workbook()
     ws = wb.active
 
-    for table_row in llm_workspace.strip().splitlines()[:1]:
-        collumn_headers = table_row.strip('|').split('|')
-        ws.append(collumn_headers)
+    try:
+        for table_row in llm_workspace.strip().splitlines()[:1]:
+            collumn_headers = table_row.strip('|').split('|')
+            ws.append(collumn_headers)
     
-    for table_row in llm_workspace.strip().splitlines()[2:]:
-        cells = [cell.strip() for cell in table_row.strip('|').split('|')]
-        ws.append((cells))
+        for table_row in llm_workspace.strip().splitlines()[2:]:
+            cells = [cell.strip() for cell in table_row.strip('|').split('|')]
+            ws.append((cells))
 
     
-    for row, number in enumerate(number_list, start=1):
-        ws[f'A{row}'] = number
+        for row, number in enumerate(number_list, start=1):
+            ws[f'A{row}'] = number
 
-    wb.save("sample.xlsx")
+        wb.save("sample.xlsx")
+    except Exception as e:
+        print(f"Error: {e}")
 excel_generation()
