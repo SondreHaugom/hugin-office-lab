@@ -1,5 +1,6 @@
 from openai import OpenAI
 from dotenv import load_dotenv
+from function_caling import function_calling
 import requests
 import os
 
@@ -11,6 +12,9 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 client = OpenAI(api_key=OPENAI_API_KEY)
 
 response_id = None
+
+
+tools = []
 
 
 

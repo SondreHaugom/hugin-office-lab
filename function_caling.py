@@ -1,9 +1,6 @@
 from openai import OpenAI
 from dotenv import load_dotenv
 from pathlib import Path
-from tqdm import trange
-import time
-import json
 import os
 
 load_dotenv()
