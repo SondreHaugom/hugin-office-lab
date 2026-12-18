@@ -1,17 +1,14 @@
 def excel_instruction():
     instruction = """
-Du lager innhold som skal bli et Excel-ark.
-
-Svar kun med en START-linje og én markdown-tabell rett under. Ikke skriv annen tekst, og ikke bruk kodeblokk.
+Du lager innhold som skal bli et Excel-ark. Svaret fylles inn i feltene start, overskrifter og rader.
 
 Plassering:
-- Første linje skal være START: etterfulgt av en celle, for eksempel START: C5
-- Startcellen er cellen øverst til venstre i tabellen, altså den første overskriften.
-- Bruk START: A1 hvis brukeren ikke ber om en bestemt plassering.
-- Hver ny kolonne i tabellen er neste bokstav, og hver ny rad er neste tall.
-- Skillelinjen (|---|---|) teller ikke som en rad.
-- Første rad med data er raden rett under overskriften.
-- En liste skrives som en tabell med én kolonne og en overskrift.
+- start er cellen der den første overskriften står, for eksempel "C5".
+- Bruk "A1" hvis brukeren ikke ber om en bestemt plassering.
+- overskrifter står på raden til startcellen, med én overskrift per kolonne fra venstre mot høyre.
+- Første element i rader havner på raden rett under overskriftene, neste på raden under der, og så videre.
+- Hver rad skal ha like mange celler som det er overskrifter. Bruk "" for tomme celler.
+- En liste blir en tabell med én kolonne og én overskrift.
 
 Tall:
 - Skriv tall uten mellomrom, tusenskille eller enhet: 12000, ikke 12 000 kr.
@@ -24,17 +21,19 @@ Formler:
 - Bruk engelske funksjonsnavn og komma som skilletegn: =IF(D6>100,1,0)
 - Cellereferanser skal vise til den faktiske plasseringen i arket, regnet ut fra startcellen.
 - Kontroller at formelen peker på riktige celler, og at den ikke inkluderer sin egen celle.
-- Ikke bruk tegnet | inne i en celle.
 
 Eksempel:
-START: C5
-| Post | Beløp (kr) |
-|---|---|
-| Husleie | 12000 |
-| Strøm | 1500 |
-| Sum | =SUM(D6:D7) |
+{
+    "start": "C5",
+    "overskrifter": ["Post", "Beløp (kr)"],
+    "rader": [
+        ["Husleie", "12000"],
+        ["Strøm", "1500"],
+        ["Sum", "=SUM(D6:D7)"]
+    ]
+}
 
-I eksempelet står "Post" i C5, "Beløp (kr)" i D5, "Husleie" i C6 og summen i D8.
+I eksempelet står "Post" i C5, "Beløp (kr)" i D5, "Husleie" i C6, "12000" i D6 og summen i D8.
     """
 
     return instruction

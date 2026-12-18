@@ -1,0 +1,117 @@
+{
+    "start": "A1",
+    "overskrifter": [
+        "Komponist",
+        "Blant de mest kjente og ofte lyttede verkene"
+    ],
+    "rader": [
+        [
+            "Johann Sebastian Bach",
+            "Brandenburgkonsertene; Matteuspasjonen; Toccata og fuge i d-moll; Air på G-strengen"
+        ],
+        [
+            "George Frideric Handel",
+            "Messias; Water Music; Music for the Royal Fireworks"
+        ],
+        [
+            "Antonio Vivaldi",
+            "De fire årstidene; Gloria"
+        ],
+        [
+            "Joseph Haydn",
+            "Symfoni nr. 94 («Surprise»); Skapelsen; Keisersymfonien"
+        ],
+        [
+            "Wolfgang Amadeus Mozart",
+            "Eine kleine Nachtmusik; Requiem; Tryllefløyten; Symfoni nr. 40"
+        ],
+        [
+            "Ludwig van Beethoven",
+            "Symfoni nr. 5; Symfoni nr. 9; Måneskinnssonaten; Für Elise"
+        ],
+        [
+            "Franz Schubert",
+            "Ave Maria; Symfoni nr. 8 («Den ufullendte»); Erlkönig"
+        ],
+        [
+            "Frédéric Chopin",
+            "Nocturne i Ess-dur, op. 9 nr. 2; Fantaisie-Impromptu; Polonese i Ass-dur («Heroisk»)"
+        ],
+        [
+            "Felix Mendelssohn",
+            "Bryllupsmarsj; Fiolinkonsert i e-moll; Hebridene"
+        ],
+        [
+            "Robert Schumann",
+            "Kinderszenen; Traumerei; Pianokonsert i a-moll"
+        ],
+        [
+            "Franz Liszt",
+            "Liebesträume nr. 3; La Campanella; Ungarsk rapsodi nr. 2"
+        ],
+        [
+            "Richard Wagner",
+            "Brudemarsjen fra Lohengrin; Valkyrienrittet; Tristan og Isolde: Liebestod"
+        ],
+        [
+            "Giuseppe Verdi",
+            "La donna è mobile; Brindisi fra La traviata; Nabuccos «Va, pensiero»"
+        ],
+        [
+            "Georges Bizet",
+            "Carmen: Habanera; Carmen: Toreadormarsjen; L’Arlésienne-suite nr. 2"
+        ],
+        [
+            "Pjotr Tsjajkovskij",
+            "Svanesjøen; Nøtteknekkeren; Strykekvartett nr. 1: Andante cantabile"
+        ],
+        [
+            "Antonín Dvořák",
+            "Symfoni nr. 9 («Fra den nye verden»); Humoreske; Slaviske danser"
+        ],
+        [
+            "Edvard Grieg",
+            "I Dovregubbens hall; Morgenstemning; Pianokonsert i a-moll"
+        ],
+        [
+            "Claude Debussy",
+            "Clair de lune; La mer; Prélude à l’après-midi d’un faune"
+        ],
+        [
+            "Gustav Mahler",
+            "Symfoni nr. 5: Adagietto; Symfoni nr. 2 («Oppstandelsen»)"
+        ],
+        [
+            "Sergej Rachmaninov",
+            "Pianokonsert nr. 2; Rapsodi over et tema av Paganini; Vokalise"
+        ],
+        [
+            "Igor Stravinskij",
+            "Vårofferet; Ildfuglen; Petrusjka"
+        ],
+        [
+            "Maurice Ravel",
+            "Boléro; Pavane for en død prinsesse; Daphnis et Chloé: «Daggry»"
+        ],
+        [
+            "Erik Satie",
+            "Gymnopédie nr. 1; Gnossienne nr. 1"
+        ],
+        [
+            "Sergej Prokofjev",
+            "Romeo og Julie: «Dansen til ridderne»; Peter og ulven; Pianokonsert nr. 3"
+        ],
+        [
+            "Dmitrij Sjostakovitsj",
+            "Vals nr. 2; Symfoni nr. 5; Strykekvartett nr. 8"
+        ],
+        [
+            "Aram Khatsjaturjan",
+            "Sabeldans; Spartacus: «Adagio»"
+        ],
+        [
+            "Johann Strauss II",
+            "An der schönen blauen Donau; Radetzkymarsjen; Keiserwalser"
+        ]
+    ]
+}
